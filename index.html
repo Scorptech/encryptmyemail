@@ -241,6 +241,27 @@
   textarea#pt-in, textarea#ct-in{ min-height:120px; }
 
   /* ---------- Buttons ---------- */
+  .btn-row{
+    display:flex;
+    gap:10px;
+  }
+  .btn-row .btn-primary{ flex:1; width:auto; }
+  .btn-reset{
+    flex:0 0 auto;
+    background:transparent;
+    border:1px solid var(--border-bright);
+    color:var(--text-dim);
+    font-family:var(--mono);
+    font-size:14px;
+    letter-spacing:0.03em;
+    padding:13px 18px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:color .15s ease, border-color .15s ease;
+  }
+  .btn-reset:hover{ color:var(--text); border-color:var(--amber); }
+  .btn-reset:focus-visible{ outline:2px solid var(--cyan); outline-offset:2px; }
+
   .btn{
     width:100%;
     font-family:var(--mono);
@@ -386,7 +407,10 @@
       <textarea id="pt-in" placeholder="Type or paste the message you want to send…"></textarea>
     </div>
 
-    <button class="btn btn-primary" id="enc-go" disabled>Encrypt message</button>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="enc-go" disabled>Encrypt message</button>
+      <button class="btn-reset" id="enc-reset" type="button">Reset</button>
+    </div>
 
     <div class="output" id="enc-output">
       <div class="output-head">
@@ -416,7 +440,10 @@
       </div>
     </div>
 
-    <button class="btn btn-primary" id="dec-go" disabled>Decrypt message</button>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="dec-go" disabled>Decrypt message</button>
+      <button class="btn-reset" id="dec-reset" type="button">Reset</button>
+    </div>
 
     <div class="output" id="dec-output">
       <div class="output-head">
@@ -640,6 +667,17 @@
 
   document.getElementById("enc-copy").addEventListener("click", () => copyText(encResult.textContent, "enc-copy"));
 
+  document.getElementById("enc-reset").addEventListener("click", () => {
+    encPw.value = "";
+    ptIn.value = "";
+    encResult.textContent = "";
+    encOutput.classList.remove("show");
+    hideStatus(encStatus);
+    encStrengthBar.style.width = "0%";
+    validateEncrypt();
+    encPw.focus();
+  });
+
   // ---------------- Decrypt flow ----------------
   const decOutput = document.getElementById("dec-output");
   const decResult = document.getElementById("dec-result");
@@ -664,6 +702,16 @@
   });
 
   document.getElementById("dec-copy").addEventListener("click", () => copyText(decResult.textContent, "dec-copy"));
+
+  document.getElementById("dec-reset").addEventListener("click", () => {
+    decPw.value = "";
+    ctIn.value = "";
+    decResult.textContent = "";
+    decOutput.classList.remove("show");
+    hideStatus(decStatus);
+    validateDecrypt();
+    ctIn.focus();
+  });
 
   // ---------------- Copy helper ----------------
   async function copyText(text, btnId){
