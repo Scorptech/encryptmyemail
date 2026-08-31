@@ -5,13 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cipherline — Encrypt & Decrypt Text</title>
 <meta name="description" content="Encrypt or decrypt text with a password, entirely in your browser. Nothing is ever sent to a server.">
-<!--
-  ADSENSE SETUP:
-  1. Replace ca-pub-XXXXXXXXXXXXXXXX below with your AdSense publisher ID.
-  2. Replace each data-ad-slot value further down with the slot ID from your AdSense dashboard.
-  3. Ads won't render until the domain is approved in your AdSense account.
--->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
 <style>
   :root{
     --bg:#0A0F1C;
@@ -51,55 +44,6 @@
   }
 
   .wrap{ width:100%; max-width:600px; }
-
-  /* ---------- Ad slots ---------- */
-  .ad-slot{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    background:var(--panel);
-    border:1px dashed var(--border-bright);
-    border-radius:10px;
-    color:var(--text-dim);
-    font-family:var(--mono);
-    font-size:11px;
-    letter-spacing:0.06em;
-    text-transform:uppercase;
-    overflow:hidden;
-  }
-  .ad-slot::before{ content:"Advertisement"; }
-  .ad-slot .adsbygoogle{ display:block; width:100%; }
-
-  .ad-top{ width:100%; max-width:600px; min-height:90px; margin:0 auto 28px; }
-  .ad-bottom{ width:100%; max-width:600px; min-height:90px; margin:28px auto 0; }
-
-  .ad-side{
-    width:100%;
-    min-height:250px;
-  }
-  @media (min-width:1040px){
-    .ad-side{ min-height:600px; }
-  }
-
-  .page-grid{
-    width:100%;
-    max-width:940px;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-  }
-
-  @media (min-width:1040px){
-    .page-grid{
-      max-width:960px;
-      display:grid;
-      grid-template-columns:600px 280px;
-      column-gap:32px;
-      align-items:start;
-    }
-    .page-main{ grid-column:1; }
-    .ad-side-col{ grid-column:2; position:sticky; top:32px; }
-  }
 
   /* ---------- Header ---------- */
   header{ text-align:center; margin-bottom:36px; }
@@ -355,6 +299,30 @@
   .footnote a{ color:var(--cyan); text-decoration:none; }
   .footnote a:hover{ text-decoration:underline; }
 
+  .copyright{
+    text-align:center;
+    color:var(--text-dim);
+    font-size:11.5px;
+    font-family:var(--mono);
+    letter-spacing:0.02em;
+    margin-top:22px;
+    opacity:0.7;
+  }
+  .copyright a{ color:var(--text-dim); text-decoration:none; }
+  .copyright a:hover{ color:var(--cyan); text-decoration:underline; }
+
+  .donate{
+    text-align:center;
+    font-size:12.5px;
+    margin-top:10px;
+  }
+  .donate a{
+    color:var(--cyan);
+    text-decoration:none;
+    font-weight:500;
+  }
+  .donate a:hover{ text-decoration:underline; }
+
   .sr-only{
     position:absolute; width:1px; height:1px; padding:0; margin:-1px;
     overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
@@ -367,19 +335,7 @@
 </head>
 <body>
 
-<div class="page-grid">
-  <div class="page-main">
-
-  <div class="ad-slot ad-top">
-    <ins class="adsbygoogle"
-         style="display:block"
-         data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
-         data-ad-slot="0000000001"
-         data-ad-format="horizontal"
-         data-full-width-responsive="true"></ins>
-  </div>
-
-  <div class="wrap">
+<div class="wrap">
   <header>
     <div class="mark">Cipherline</div>
     <h1 id="headline" aria-label="Encrypt. Decrypt. In your browser only.">Encrypt. Decrypt. In your browser only.</h1>
@@ -414,7 +370,7 @@
 
     <div class="output" id="enc-output">
       <div class="output-head">
-        <span class="lbl">Encrypted — copy this into your email</span>
+        <span class="lbl">Encrypted — copy and send this</span>
         <div class="output-actions">
           <button class="btn-ghost" id="enc-copy">Copy</button>
         </div>
@@ -459,33 +415,17 @@
   </section>
 
   <p class="footnote">
-    <strong>Your message and password never leave your browser.</strong> Encryption and decryption happen locally using the Web Crypto API — Cipherline itself sends nothing to a server and stores nothing. Closing this tab clears everything, including the password; there is no way to recover a message if the password is lost. This page does run ads, which load their own script and may set cookies for ad delivery, but that script runs in an isolated frame with no access to what you type here.
+    <strong>Your message and password never leave your browser.</strong> Encryption and decryption happen locally using the Web Crypto API — Cipherline sends nothing to a server and stores nothing, and runs no ads or third-party scripts of any kind. Closing this tab clears everything, including the password; there is no way to recover a message if the password is lost.
+  </p>
+
+  <p class="copyright">
+    © 2026 <a href="https://www.circleofwhitelightradio.com" target="_blank" rel="noopener">Circle of White Light Radio</a>. All rights reserved.
+  </p>
+
+  <p class="donate">
+    <a href="https://www.paypal.com/donate?token=TA4FVSrwGj4hYxdudjw-e2mTWBTP5uoXl4GpyZLbeW4t_b40Z5OCTT8sqcgx_35KGJUNeuKs7SU_QxGa" target="_blank" rel="noopener">Support this tool — donate via PayPal</a>
   </p>
   </div><!-- /.wrap -->
-
-  <div class="ad-slot ad-bottom">
-    <ins class="adsbygoogle"
-         style="display:block"
-         data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
-         data-ad-slot="0000000002"
-         data-ad-format="horizontal"
-         data-full-width-responsive="true"></ins>
-  </div>
-
-  </div><!-- /.page-main -->
-
-  <div class="ad-side-col">
-    <div class="ad-slot ad-side">
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
-           data-ad-slot="0000000003"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-    </div>
-  </div>
-
-</div><!-- /.page-grid -->
 
 <script>
 (function(){
@@ -766,14 +706,6 @@
     }
     render();
   })();
-
-  // ---------------- AdSense ----------------
-  // Guarded so a missing/unapproved publisher ID never breaks the encrypt/decrypt tool itself.
-  try{
-    document.querySelectorAll(".adsbygoogle").forEach(() => {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    });
-  }catch(e){ /* ad blocked or not yet approved — page still works fine */ }
 
 })();
 </script>
